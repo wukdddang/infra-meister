@@ -22,7 +22,7 @@ window.PROFILE = {
   role: '웹 개발에서 인프라로 넘어가는 엔지니어',
   lines: [
     '개인 서비스 6개(Vercel · Neon Postgres)를 직접 운영하고, 집 미니PC를 서버로 되살리는 중입니다.',
-    '여기는 그 과정에서 만난 문제를 「무슨 일 → 영향 → 원인(틀린 추측까지) → 조치 → 재발 방지」로 남기는 곳입니다.',
+    '여기는 그 과정에서 만난 문제를 어떻게 판단했고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지 순서대로 남기는 곳입니다.',
     '지금은 견습 레벨의 이슈가 대부분입니다. 레벨이 오르는 과정 자체를 기록합니다.',
   ],
   stack: ['Rocky Linux 10', 'Ubuntu', 'GitHub Actions', 'AWS S3 · IAM(OIDC)', 'PostgreSQL · pg_dump', 'Vercel', 'Neon', 'Tailscale', 'Hyper-V'],
