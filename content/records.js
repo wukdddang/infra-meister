@@ -97,7 +97,7 @@ window.RECORDS = [
       { cmd: "sudo sed -i 's/^blacklist wdat_wdt/# blacklist wdat_wdt/' /lib/modprobe.d/blacklist_linux-hwe-6.17_*.conf", out: '' },
       { cmd: 'sudo dmesg | grep -i watchdog', out: "systemd[1]: Using hardware watchdog 'wdat_wdt', version 0, device /dev/watchdog0\nsystemd[1]: Watchdog running with a timeout of 30s." },
     ],
-    photos: [],
+    photos: [{ at: 'state', src: '', caption: '그날의 미니PC — NUC14MNK-B2', pending: true }, { at: 'fix', src: '', caption: 'F7 BIOS 업데이트 화면 (0020 → 0028)', pending: true }],
     lessons: ['조용한 멈춤에는 cron 이 아니라 하드웨어 watchdog', '블랙리스트는 /etc 보다 /lib 이 이길 때가 있다 — 경로 전부 grep'],
   },
   {
@@ -129,7 +129,7 @@ window.RECORDS = [
       { note: '출력은 설정을 바탕으로 다시 적은 것', cmd: 'sudo ufw status', out: 'Status: active\nTo                         Action      From\n--                         ------      ----\nAnywhere on tailscale0     ALLOW       Anywhere' },
       { note: '출력은 설정을 바탕으로 다시 적은 것 · 주소 가림', cmd: 'tailscale serve status', out: 'https://lab-vm.<tailnet>.ts.net (tailnet only)\n|-- / proxy http://127.0.0.1:7681' },
     ],
-    photos: [],
+    photos: [{ at: 'end', src: '', caption: '브라우저 안에서 열린 집 VM 터미널', pending: true }],
     lessons: ['「공개하지 않는다」도 설계 선택지다', '브라우저가 할 수 없는 일(TCP 직접 연결)을 먼저 확인'],
   },
   {
@@ -163,7 +163,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [],
+    photos: [{ at: 'state', src: '', caption: '403 으로 실패한 감시 워크플로 실행 화면', pending: true }],
     lessons: ['시각 두 개를 나란히 놓으면 풀리는 문제가 많다'],
   },
 
@@ -251,7 +251,7 @@ window.RECORDS = [
       ],
     },
     terminal: [],
-    photos: [],
+    photos: [{ at: 'state', src: '', caption: '배포 목록 — 같은 앱 배포가 줄줄이 쌓인 화면', pending: true }],
     lessons: ['한도의 「범위」와 「창」을 먼저 확인', '사람 습관이 원인이면 규칙 + 감시'],
   },
   {
@@ -305,9 +305,9 @@ window.RECORDS = [
       { cmd: 'uptime', out: '(12/11 20:45 이후 판정 예정)' },
     ],
     photos: [
-      { src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
-      { src: '', caption: 'BIOS 0032 업데이트 화면 (F7)', pending: true },
-      { src: '', caption: 'Rocky Linux 10.3 첫 로그인', pending: true },
+      { at: 'state', src: '', caption: 'NanoKVM-USB 연결 — 미니PC HDMI → KVM → 맥북 USB-C', pending: true },
+      { at: 'fix', src: '', caption: 'BIOS 0032 업데이트 화면 (F7)', pending: true },
+      { at: 'end', src: '', caption: 'Rocky Linux 10.3 첫 로그인', pending: true },
     ],
     lessons: ['포맷 전 회수는 「비밀번호가 있을 때」만 계획이다', '판별용 OS 에는 판별을 흐리는 설정을 넣지 않는다'],
   },
@@ -345,7 +345,7 @@ window.RECORDS = [
       { cmd: 'aws s3 cp app.dump "s3://<bucket>/daily/2026-11-06/app.dump" --only-show-errors', out: '' },
       { cmd: 'pg_restore --no-owner --no-acl -d rehearsal_app app.dump && diff want.tsv got.tsv', out: '(차이 없음 → ✅ 행 수 일치)' },
     ],
-    photos: [],
+    photos: [{ at: 'end', src: '', caption: '첫 복구 리허설 결과 — 5개 앱 행 수 일치 (버킷 이름 가림)', pending: true }],
     lessons: ['백업은 복원해 봐야 백업', '권한은 「삭제 없음」까지 좁힌다'],
   },
   {
@@ -421,7 +421,7 @@ window.RECORDS = [
       { cmd: '# 백업 결과 (연결 대조 시험 — 일부러 틀린 값)', out: '| linux-daily | ❌ | DB 가 바뀌었다 — 앱은 `<새 DB ID>`, 백업 주소는 `<옛 DB ID>` → 비밀값 갱신 필요 |\n| hub         | ❌ | Vercel 에 Neon DB 가 연결돼 있는데 목록에 줄이 없다 — 백업 안 됨 |\n연결 대조: Vercel Storage 기준 앱 6개 확인' },
       { cmd: '# 고친 뒤', out: '| cert-daily   | ✅ | 1.5M · 테이블 9 · 행 6685 |\n| linux-daily  | ✅ | 2.9M · 테이블 19 · 행 4941 |\n| jp-vocab-app | ✅ | 1.5M · 테이블 26 · 행 15741 |\n| iching-app   | ✅ | 8.0K · 테이블 2 · 행 7 |\n| elec-prep    | ✅ | 32K · 테이블 15 · 행 53 |\n| hub          | ✅ | 296K · 테이블 2 · 행 11 |' },
     ],
-    photos: [],
+    photos: [{ at: 'state', src: '', caption: '새벽에 온 백업 실패 알림', pending: true }, { at: 'end', src: '', caption: '고친 뒤 6개 앱 백업 결과 표', pending: true }],
     lessons: ['「성공」이 무엇을 보고 성공인지 확인', '교훈을 기억이 아니라 장치로', '시험은 일부러 틀려서'],
   },
 ];
