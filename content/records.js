@@ -25,12 +25,25 @@ window.PROFILE = {
     '여기는 그 과정에서 만난 문제를 어떻게 판단했고, 무엇을 해 봤고, 어디서 틀렸고, 어떻게 풀었는지 순서대로 남기는 곳입니다.',
     '지금은 견습 레벨의 이슈가 대부분입니다. 레벨이 오르는 과정 자체를 기록합니다.',
   ],
-  stack: ['Rocky Linux 10', 'Ubuntu', 'GitHub Actions', 'AWS S3 · IAM(OIDC)', 'PostgreSQL · pg_dump', 'Vercel', 'Neon', 'Tailscale', 'Hyper-V'],
+  // 이력 — 2026-12-11 본인 이전 사이트 내용에서 간추림
+  history: [
+    { when: '2023.11 ~', title: '루미르 — 웹 개발자', items: [
+      '위성영상 검색 Web-GIS 프론트엔드 (2023.12 ~ 2024.10)',
+      '사내 채용 · 일정 관리 시스템 프론트엔드 (2024.12 ~ 2025.10)',
+      '사내 평가 관리 시스템 백엔드 — NestJS · PostgreSQL (2025.10 ~ 2025.12)',
+      'SAR 데이터 플랫폼 · 처리 파이프라인 · 사내 백오피스 풀스택, InSAR 처리 서버 운영 — Ansible · Prometheus · NFS (2026 ~)',
+    ] },
+    { when: '2023', title: '프로그래머스 데브코스 프론트엔드 과정' },
+    { when: '2021.03 ~ 2023.02', title: '성균관대 대학원 — 지형공간정보공학 석사', items: ['학위논문 「한반도 동남권 지각변동 모델 개발」 (GNSS · 시계열 딥러닝)'] },
+    { when: '2020 ~ 2022', title: '국가 연구과제 참여', items: ['국토지리정보원 — 측량기준점 재정비 · 통합기준점 · 독도 측량', '행정안전부 — 재해영향 평가 · 급경사지 재해평가'] },
+    { when: '2016.03 ~ 2021.02', title: '성균관대 건설환경공학과 학사 (토목)' },
+  ],
+  stack: ['Rocky Linux 10', 'Ubuntu', 'GitHub Actions', 'AWS S3 · IAM(OIDC)', 'PostgreSQL · pg_dump', 'Vercel', 'Neon', 'Tailscale', 'Hyper-V', 'Docker', 'Ansible', 'Prometheus · Grafana', 'NestJS · Next.js'],
   next: ['Zabbix', 'Terraform', 'restic', 'k3s', 'Argo CD'],
   links: [
     { label: 'GitHub', url: 'https://github.com/wukdddang' },
   ],
-  certs: ['토목기사', '정보처리기사 (준비 중)', 'RHCSA (예정)'],
+  certs: ['토목기사', 'SQLD', '정보처리기사 (준비 중)', 'RHCSA (예정)'],
 };
 
 // 지금 하고 있는 것 — 사이트 맨 위 「지금」 칸
