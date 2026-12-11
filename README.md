@@ -12,6 +12,8 @@ style.css
 app.js              라우팅(#/ · #/r/<id> · #/levels · #/about) · 떠 있는 목차 · 터미널 재생
 content/records.js  기록 목록 · 메타 (LEVELS · PROFILE · NOW · RECORDS · QUESTS)
 content/stories.js  글 본문 (STORIES — 소제목 · 문단 · 사진 · 터미널 · 다음엔)
+content/i18n.en.js  영어 번역 (AI 번역 · 한국어가 원문)
+content/i18n.ja.js  일본어 번역 (AI 번역 · 미검수)
 img/bg.jpg          배경 — Clay LeConey, Unsplash (https://unsplash.com/photos/qzEeCMZjC7c · Unsplash License)
 photos/             글 사진 (records.js 의 photos[].src · 글 안 위치는 stories.js 의 { photo: 번호 })
 ```
@@ -19,6 +21,10 @@ photos/             글 사진 (records.js 의 photos[].src · 글 안 위치는
 
 ## 기록 추가
 `content/records.js` 의 `RECORDS` 에 메타를, `content/stories.js` 의 `STORIES` 에 같은 id 로 본문을 추가.
+
+## 언어
+한국어 · English · 日本語. `?lang=en` 처럼 주소로 고르거나 머리글 버튼으로 바꾼다. 고르지 않으면 브라우저 언어(한국어/일본어/그 밖은 영어)를 따른다.
+글을 고치면 같은 id 의 번역도 같이 고친다 — 번역이 없는 항목은 한국어로 나온다.
 
 ## 공개 전 확인
 - 공인 IP · 내부 주소 · 시리얼 · 계정/프로젝트 ID · 버킷 이름 · 집 주소 · 회사 업무 없음

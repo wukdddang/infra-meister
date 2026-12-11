@@ -18,6 +18,10 @@ code{font-family:var(--mono);font-size:.85em;background:var(--code-bg);padding:.
 .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem}
 .brand{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff!important;text-decoration:none}
 .top nav{display:flex;gap:1.2rem;font-size:.92rem}
+.top .lang{margin-left:auto;gap:.15rem;font-size:.8rem}
+.top .lang a{padding:.1rem .45rem;border-radius:999px;border:1px solid transparent}
+.top .lang a.on{border-color:rgba(255,255,255,.6);text-decoration:none!important}
+.tr-note{opacity:.85;font-style:italic}
 .top nav a{color:rgba(255,255,255,.85)!important;text-decoration:none} .top nav a.on,.top nav a:hover{color:#fff!important;text-decoration:underline}
 .hero{min-height:calc(100vh - 4.2rem);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 3.4rem}
 .hero.short{min-height:58vh;padding-bottom:2.6rem}
@@ -138,3 +142,6 @@ dl.facts dt{color:var(--mute)} dl.facts dd{margin:0}
   figure,.term{margin-left:0;margin-right:0}
 }
 
+
+html:lang(ja) body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html:lang(en) body{word-break:normal}
