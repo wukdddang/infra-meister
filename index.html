@@ -4,24 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인프라 마이스터 수련기 — 우창욱</title>
-<meta name="description" content="견습부터 마이스터까지. 개인 서버와 서비스를 운영하며 만난 장애와 해결을 직접 풀어 볼 수 있게 남긴 기록.">
+<meta name="description" content="견습부터 마이스터까지. 개인 서버와 서비스를 운영하며 겪은 일을, 어떤 상태였고 무엇을 해 봤고 어떻게 풀었는지 순서대로 남기는 블로그.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+// 배경: 하루에 한 장씩 순서대로 (한국 시간 자정에 바뀜). ?bg=1~9 로 미리보기.
+(function () {
+  var B = [{"f":"01.jpg","by":"Andhara Cheryl","url":"https://unsplash.com/photos/2v0T-ZhO7Tk","accent":"rgb(224,198,165)"},{"f":"02.jpg","by":"Matthias Münning","url":"https://unsplash.com/photos/B0cxGAGVZlk","accent":"rgb(236,203,161)"},{"f":"03.jpg","by":"Liana S","url":"https://unsplash.com/photos/xQRDUzdTtJQ","accent":"rgb(224,191,158)"},{"f":"04.jpg","by":"Clay LeConey","url":"https://unsplash.com/photos/qzEeCMZjC7c","accent":"rgb(198,196,176)"},{"f":"05.jpg","by":"Liana S","url":"https://unsplash.com/photos/rjEa89DF9mc","accent":"rgb(203,186,157)"},{"f":"06.jpg","by":"Liana S","url":"https://unsplash.com/photos/tWuuDlH3uRQ","accent":"rgb(228,198,170)"},{"f":"07.jpg","by":"Erik Kikas","url":"https://unsplash.com/photos/266PhnjZmKo","accent":"rgb(196,168,153)"},{"f":"08.jpg","by":"Andrew Ridley","url":"https://unsplash.com/photos/9sTuZHhYyMw","accent":"rgb(194,173,157)"},{"f":"09.jpg","by":"Tom Jur","url":"https://unsplash.com/photos/VPeJX1xtMdM","accent":"rgb(168,185,189)"}];
+  var START = Date.UTC(2026, 11, 11); // 2026-12-11 = 1번
+  var k = new Date(Date.now() + 9 * 3600e3);
+  var day = Math.floor((Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - START) / 864e5);
+  var i = ((day % B.length) + B.length) % B.length;
+  var q = /[?&]bg=(\d+)/.exec(location.search); if (q && B[q[1] - 1]) i = q[1] - 1;
+  var b = B[i], s = document.documentElement.style;
+  s.setProperty('--bg-img', 'url(img/bg/' + b.f + ')');
+  s.setProperty('--accent', b.accent); s.setProperty('--link', b.accent);
+  window.BG_TODAY = b;
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">인프라 마이스터 <span>수련기</span></a>
-  <nav>
-    <a href="#/">타임라인</a>
-    <a href="#/levels">레벨 기준</a>
-    <a href="#/about">소개</a>
-  </nav>
-</header>
-<main id="app" aria-live="polite"></main>
+<div class="sky">
+  <header class="top">
+    <a class="brand" href="#/">인프라 마이스터 수련기</a>
+    <nav>
+      <a href="#/">글</a>
+      <a href="#/levels">레벨</a>
+      <a href="#/about">소개</a>
+    </nav>
+  </header>
+  <div id="hero" class="hero"></div>
+</div>
+<main id="app" class="paper" aria-live="polite"></main>
+<nav id="toc" class="toc" aria-label="목차"></nav>
 <footer class="foot">
-  <p>기록 원본은 비공개 위키에 있고, 여기는 공개용 사본입니다. 공인 IP · 계정 ID · 주소 등은 지웠습니다.</p>
-  <p>「다시 적은 것」 표시가 있는 출력은 실제 기록을 바탕으로 모양만 다시 적은 것입니다.</p>
+  <p>기록 원본은 비공개 위키에 있고, 여기는 공개용 사본입니다. 공인 IP · 계정 ID · 주소 등은 지웠습니다. 「다시 적은 것」 표시가 있는 출력은 실제 기록을 바탕으로 모양만 다시 적은 것입니다.</p>
+  <p id="bg-credit"></p>
 </footer>
 <script src="content/records.js"></script>
+<script src="content/stories.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
