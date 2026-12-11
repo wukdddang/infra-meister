@@ -22,6 +22,9 @@ photos/             글 사진 (records.js 의 photos[].src · 글 안 위치는
 ## 기록 추가
 `content/records.js` 의 `RECORDS` 에 메타를, `content/stories.js` 의 `STORIES` 에 같은 id 로 본문을 추가.
 
+## 고칠 때
+index.html 의 `?v=` 값을 함께 올린다. Pages 는 파일을 10분 캐시해서, 안 올리면 새 index.html 과 옛 style.css 가 섞여 배경이 안 나올 수 있다.
+
 ## 언어
 한국어 · English · 日本語. `?lang=en` 처럼 주소로 고르거나 머리글 버튼으로 바꾼다. 고르지 않으면 브라우저 언어(한국어/일본어/그 밖은 영어)를 따른다.
 글을 고치면 같은 id 의 번역도 같이 고친다 — 번역이 없는 항목은 한국어로 나온다.
