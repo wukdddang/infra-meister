@@ -12,9 +12,9 @@
     todo: '아직 쓰지 못한 글 — ', tocLevels: '레벨', tocPost: '이 글', tocAbout: '소개', top: '↑ 맨 위로', tocAria: '목차',
     notFound: '글을 찾을 수 없습니다', backToList: '목록으로', minRead: '{n}분', next: '다음엔', photoPending: '사진 자리 — ',
     termTitle: '그때의 터미널', replay: '다시 재생', levelsH1: '레벨 기준', levelsIntro: '이슈의 난이도를 실무 연차 감각에 빗대 나눴습니다. ',
-    here: '지금 여기', nextCond: '다음 레벨 조건: ', postsN: '글 {n}편', aboutBlog: '이 블로그', aboutHow: '쓰는 방식',
+    here: '지금 여기', nextCond: '다음 레벨 조건: ', postsN: '글 {n}편', aboutBlog: '이 블로그', history: '이력', aboutHow: '쓰는 방식',
     howP1: '판단한 것, 해 본 것, 안 된 것, 다시 본 것, 된 것을 일어난 순서대로 적습니다. 틀린 판단도 지우지 않습니다.',
-    howP2: '터미널 출력은 실제 기록을 옮겼고, 모양만 다시 적은 것은 표시해 두었습니다. 회사 업무는 싣지 않습니다.',
+    howP2: '터미널 출력은 실제 기록을 옮겼고, 모양만 다시 적은 것은 표시해 두었습니다. 회사 업무 이야기는 글로 싣지 않습니다.',
     aboutStack: '써 본 것 · 배울 것', used: '써 본 것', learn: '배울 것', certs: '자격', links: '링크',
     footer: '', bgCredit: '오늘의 배경: {by} · Unsplash (배경은 하루에 한 장씩 바뀝니다)', translated: ''
   };
@@ -166,13 +166,14 @@
   function onScroll() {
     var start = hero.getBoundingClientRect().bottom;
     var dim = Math.min(1, Math.max(0, 1 - (start - window.innerHeight * 0.25) / (window.innerHeight * 0.6)));
-    document.documentElement.style.setProperty('--dim', dim.toFixed(3));
+    if (bgBlur) bgBlur.style.opacity = dim.toFixed(3);
     toc.classList.toggle('show', !!toc.innerHTML && app.getBoundingClientRect().top < window.innerHeight * 0.5);
     var cur = null;
     app.querySelectorAll('h2[id]').forEach(function (x) { if (x.getBoundingClientRect().top < window.innerHeight * 0.3) cur = x.id; });
     toc.querySelectorAll('a[data-id]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-id') === cur); });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  var bgBlur = document.getElementById('bgblur'), ticking = false;
+  window.addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); }, { passive: true });
 
   // ───────── 레벨 · 소개 ─────────
   function levels() {
@@ -192,6 +193,12 @@
     hero.className = 'hero short';
     hero.innerHTML = '<h1>' + esc(PROFILE.name || '') + '</h1><p>' + esc(PROFILE.role || '') + '</p>';
     var h = '<h2 id="a-me">' + esc(t('aboutBlog')) + '</h2>' + (PROFILE.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+    if (PROFILE.history && PROFILE.history.length) {
+      h += '<h2 id="a-cv">' + esc(t('history')) + '</h2><ul class="cv">' + PROFILE.history.map(function (x) {
+        return '<li><span class="when">' + esc(x.when) + '</span><div><b>' + esc(x.title) + '</b>' +
+          (x.items && x.items.length ? '<ul>' + x.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+    }
     h += '<h2 id="a-how">' + esc(t('aboutHow')) + '</h2><p>' + esc(t('howP1')) + '</p><p>' + esc(t('howP2')) + '</p>';
     h += '<h2 id="a-stack">' + esc(t('aboutStack')) + '</h2><dl class="facts"><dt>' + esc(t('used')) + '</dt><dd>' + (PROFILE.stack || []).map(esc).join(', ') + '</dd>' +
       '<dt>' + esc(t('learn')) + '</dt><dd>' + (PROFILE.next || []).map(esc).join(', ') + '</dd>' +
